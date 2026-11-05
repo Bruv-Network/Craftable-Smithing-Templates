@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DID",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "B": "minecraft:end_stone",
+    "I": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "minecraft:eye_armor_trim_smithing_template",
+    "count": 1
+  }
+}

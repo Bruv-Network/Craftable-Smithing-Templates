@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DID",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "B": "minecraft:blackstone",
+    "I": "minecraft:porkchop"
+  },
+  "result": {
+    "id": "minecraft:snout_armor_trim_smithing_template",
+    "count": 1
+  }
+}

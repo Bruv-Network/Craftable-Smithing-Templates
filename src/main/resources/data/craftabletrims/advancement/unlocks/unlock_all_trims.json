@@ -1,0 +1,53 @@
+{
+  "criteria": {
+    "pickup_diamond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:diamond"]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "craftabletrims:eye_trim",
+      "craftabletrims:bolt_trim",
+      "craftabletrims:flow_trim",
+      "craftabletrims:coast_trim",
+      "craftabletrims:host_trim",
+      "craftabletrims:netherite_upgrade",
+      "craftabletrims:dune_trim",
+      "craftabletrims:raiser_trim",
+      "craftabletrims:rib_trim",
+      "craftabletrims:sentry_trim",
+      "craftabletrims:shaper_trim",
+      "craftabletrims:snout_trim",
+      "craftabletrims:silence_trim",
+      "craftabletrims:spire_trim",
+      "craftabletrims:tide_trim",
+      "craftabletrims:vex_trim",
+      "craftabletrims:ward_trim",
+      "craftabletrims:wayfinder_trim",
+      "craftabletrims:wild_trim"
+    ]
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": {
+      "text": "Time for drip"
+    },
+    "description": {
+      "text": "You gain all the knowledge needed to make armor trims!"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "parent": "minecraft:story/mine_diamond"
+}

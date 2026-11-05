@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DID",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "B": "minecraft:tuff_bricks",
+    "I": "minecraft:breeze_rod"
+  },
+  "result": {
+    "id": "minecraft:flow_armor_trim_smithing_template",
+    "count": 1
+  }
+}

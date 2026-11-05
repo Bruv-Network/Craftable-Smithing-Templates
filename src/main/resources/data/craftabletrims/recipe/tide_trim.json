@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DID",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "B": "minecraft:prismarine",
+    "I": "minecraft:prismarine_crystals"
+  },
+  "result": {
+    "id": "minecraft:tide_armor_trim_smithing_template",
+    "count": 1
+  }
+}

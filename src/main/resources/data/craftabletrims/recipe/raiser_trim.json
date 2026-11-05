@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DID",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "B": "minecraft:terracotta",
+    "I": "minecraft:dirt"
+  },
+  "result": {
+    "id": "minecraft:raiser_armor_trim_smithing_template",
+    "count": 1
+  }
+}
