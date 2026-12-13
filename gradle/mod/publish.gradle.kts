@@ -11,6 +11,7 @@
 // Per-run switches (-P on the command line, or ORG_GRADLE_PROJECT_<name> in CI):
 //   publish.dryRun=true     builds and logs every upload without making it (no tokens needed)
 //   publish.type=beta       alpha | beta | release; default beta
+//   publish.nodes=26.4-*    only these nodes upload: comma separated names, `*` matches any text; blank means all
 //   publish.changelog=...   changelog text; else publish.changelogFile (whole file), else the
 //                           "## <mod.version>" section of CHANGELOG.md at the project root
 //
@@ -38,6 +39,11 @@ val modVersion = property("mod.version") as String
 val releaseJarTask = listOf("remapJar", "reobfJar").firstOrNull { it in tasks.names } ?: "jar"
 
 val required = if (loader == "fabric") list("fabricRequires") else emptyList()
+
+val chosenNodes = (findProperty("publish.nodes") as String?).orEmpty()
+    .split(',').map(String::trim).filter(String::isNotEmpty)
+val chosen = chosenNodes.isEmpty() ||
+    chosenNodes.any { Regex(it.split('*').joinToString(".*", transform = Regex::escape)).matches(project.name) }
 
 // CHANGELOG.md keeps every release under a "## <version>" heading; only this version's section is
 // uploaded. An explicit publish.changelogFile (the workflow's tag message) is used whole.
@@ -75,6 +81,8 @@ configure<me.modmuss50.mpp.ModPublishExtension> {
     modLoaders.add(loader)
     dryRun.set(providers.gradleProperty("publish.dryRun").map(String::toBoolean).orElse(false))
 
+    if (!chosen) return@configure
+
     if (setting("modrinthProject").isNotEmpty()) modrinth {
         projectId.set(setting("modrinthProject"))
         accessToken.set(providers.environmentVariable("MODRINTH_TOKEN")
@@ -95,3 +103,5 @@ configure<me.modmuss50.mpp.ModPublishExtension> {
         if (required.isNotEmpty()) requires(*required.toTypedArray())
     }
 }
+
+if (!chosen) logger.info("publish: $path is left out (not in publish.nodes)")

@@ -56,6 +56,13 @@ git push origin v1.3
 A tag containing `beta` or `alpha` publishes as that type. The Release workflow can also be run from the Actions tab,
 with a dry-run option.
 
+To publish only some nodes, fill the workflow's Nodes field, or run locally with `-Ppublish.nodes`: comma
+separated node names, `*` matching any text (`26.4-*`, `*-fabric`). A pattern that matches no node fails the run.
+
+```bash
+./gradlew publishAllMods -Ppublish.nodes=26.4-fabric,26.4-neoforge -Ppublish.dryRun=true
+```
+
 The repository needs two secrets, `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN`.
 
 ## In-game tests
