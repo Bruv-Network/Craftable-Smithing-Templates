@@ -1,6 +1,6 @@
 plugins {
     id("java-library")
-    id("net.neoforged.moddev") version "2.0.141"
+    id("net.neoforged.moddev") version "2.0.150"
 }
 
 fun prop(name: String): String = property(name) as String
@@ -17,8 +17,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
 neoForge {
     enable {
         version = prop("deps.neoforge")
-        // Only the @Mod annotation is compiled against, so skip recompiling Minecraft: it takes minutes, and NeoForge
-        // 26.3.0.101's decompiled sources do not compile at all (HolderSet.java).
+        // Only the @Mod annotation is compiled against, so skip recompiling Minecraft: it takes minutes.
         isDisableRecompilation = true
     }
     runs {
@@ -48,6 +47,8 @@ tasks.processResources {
         "mod_issues" to prop("mod.issues"),
         "minecraft_range" to prop("deps.minecraft_range"),
         "neoforge_range" to prop("deps.neoforge_range"),
+        // 26.x deprecates logoFile, and NeoForge 26.4.0.0-beta crashes on any loading warning (neoforged/NeoForge#3800).
+        "icon_key" to if (mcVersion.substringBefore('.').toInt() >= 26) "iconFile" else "logoFile",
     )
     inputs.properties(props)
     filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
@@ -62,3 +63,4 @@ tasks.withType<JavaCompile>().configureEach {
 
 apply(from = rootProject.file("gradle/mod/data-format.gradle.kts"))
 apply(from = rootProject.file("gradle/mod/publish.gradle.kts"))
+apply(from = rootProject.file("gradle/golem/harness-runtime.gradle.kts"))

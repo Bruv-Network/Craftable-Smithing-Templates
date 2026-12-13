@@ -13,7 +13,7 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
     id("dev.kikugie.stonecutter") version "0.9.8"
     // Picks the Fabric Loom variant per node: fabric-loom-remap below 26, fabric-loom (unobfuscated) from 26.1.
-    id("dev.kikugie.loom-back-compat") version "0.4.2"
+    id("dev.kikugie.loom-back-compat") version "0.4.3"
 }
 
 stonecutter {
@@ -26,12 +26,12 @@ stonecutter {
             version("$version-$it", version).buildscript = "build.$it.gradle.kts"
         }
 
-        match("26.3", "fabric", "neoforge")    // 26.1 - 26.3
+        match("26.4", "fabric", "neoforge")    // 26.1 - 26.4
         match("1.21.11", "fabric", "neoforge") // 1.21.2 - 1.21.11
         match("1.21.1", "fabric", "neoforge")  // 1.21 - 1.21.1
         match("1.20.1", "fabric", "forge")     // 1.20.1
 
-        vcsVersion = "26.3-neoforge"
+        vcsVersion = "26.4-neoforge"
     }
 }
 

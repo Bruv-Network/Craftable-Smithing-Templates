@@ -11,7 +11,7 @@ authors = "${mod_author}"
 description = '''
 ${mod_description}
 '''
-logoFile = "pack.png"
+${icon_key} = "pack.png"
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"

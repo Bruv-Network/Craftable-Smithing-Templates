@@ -14,7 +14,7 @@ mod's data.
 | `1.20.1` | 1.20.1 | Forge, Fabric |
 | `1.21.1` | 1.21 - 1.21.1 | NeoForge, Fabric |
 | `1.21.11` | 1.21.2 - 1.21.11 | NeoForge, Fabric |
-| `26.3` | 26.1 - 26.3 | NeoForge, Fabric |
+| `26.4` | 26.1 - 26.4 | NeoForge, Fabric |
 
 ## How the project is laid out
 
@@ -28,8 +28,8 @@ The mod is almost entirely data, built with [Stonecutter](https://stonecutter.ki
 
 ## Building
 
-Gradle needs Java 21 or newer to run. Each node compiles with its own Java (17, 21 or 25), which Gradle finds or
-downloads.
+Gradle runs on Java 25 (`gradle/gradle-daemon-jvm.properties`): Fabric Loom 1.19, the first that reads 26.4, needs
+it. Each node compiles with its own Java (17, 21 or 25), which Gradle finds or downloads.
 
 ```bash
 ./gradlew chiseledBuild
@@ -57,6 +57,25 @@ A tag containing `beta` or `alpha` publishes as that type. The Release workflow 
 with a dry-run option.
 
 The repository needs two secrets, `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN`.
+
+## In-game tests
+
+Golem Core's harness drives real dev clients. Its `-dev` jar (release named by `deps.golemcore`) and, on Fabric,
+Fabric API join the dev run only, through `gradle/golem/harness-runtime.gradle.kts`; the mod's jars never contain or
+require Golem Core.
+
+```
+./harness/harness up --nodes 26.4-fabric,26.4-neoforge
+./harness/harness run TemplateRecipes.java
+./harness/harness down
+```
+
+The harness runs Gradle offline: after changing `deps.golemcore` or `deps.fabric_api`, run
+`./gradlew :<node>:runClient -Pharness.spec=<any file>` once online so the new jars are cached.
+
+`TemplateRecipes` reads the recipe list from `src/` (minus the node's `data.exclude`), then in a world expects each
+recipe to unlock once and lock once, and granting `craftabletrims:unlocks/unlock_all_trims` to unlock every one of
+them again. Results come back through `tellraw` lines in the log; the log must hold no errors.
 
 ## License
 

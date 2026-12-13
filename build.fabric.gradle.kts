@@ -54,3 +54,4 @@ tasks.withType<JavaCompile>().configureEach {
 
 apply(from = rootProject.file("gradle/mod/data-format.gradle.kts"))
 apply(from = rootProject.file("gradle/mod/publish.gradle.kts"))
+apply(from = rootProject.file("gradle/golem/harness-runtime.gradle.kts"))

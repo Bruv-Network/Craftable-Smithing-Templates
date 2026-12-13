@@ -1,6 +1,6 @@
 plugins {
     id("java-library")
-    id("net.neoforged.moddev.legacyforge") version "2.0.141"
+    id("net.neoforged.moddev.legacyforge") version "2.0.150"
 }
 
 fun prop(name: String): String = property(name) as String
@@ -58,3 +58,4 @@ tasks.withType<JavaCompile>().configureEach {
 
 apply(from = rootProject.file("gradle/mod/data-format.gradle.kts"))
 apply(from = rootProject.file("gradle/mod/publish.gradle.kts"))
+apply(from = rootProject.file("gradle/golem/harness-runtime.gradle.kts"))
