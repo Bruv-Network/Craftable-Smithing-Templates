@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4
 
 - Supports Minecraft 26.4: the 26.x jars cover 26.1 through 26.4 (NeoForge, Fabric).
 
